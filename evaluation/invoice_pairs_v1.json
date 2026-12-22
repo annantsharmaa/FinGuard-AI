@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "pairs": [
+    {
+      "case_id": "development-01",
+      "split": "development",
+      "scenario": "copy",
+      "expected": "likely_duplicate",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-02",
+      "split": "development",
+      "scenario": "formatting",
+      "expected": "likely_duplicate",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 01/06/2026\nInvoice ID: INV 0241\nAmount Due: ₹1180.00\n"
+    },
+    {
+      "case_id": "development-03",
+      "split": "development",
+      "scenario": "case",
+      "expected": "likely_duplicate",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07zzzzz0001z1z0\nInvoice Date: 2026-06-01\nInvoice ID: inv-0241\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-04",
+      "split": "development",
+      "scenario": "currency_suffix",
+      "expected": "likely_duplicate",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: 1180 INR\n"
+    },
+    {
+      "case_id": "development-05",
+      "split": "development",
+      "scenario": "other_vendor_reused_id",
+      "expected": "distinct",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 09ZZZZZ0002Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-06",
+      "split": "development",
+      "scenario": "other_vendor_other_id",
+      "expected": "distinct",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 09ZZZZZ0002Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0242\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-07",
+      "split": "development",
+      "scenario": "different_order",
+      "expected": "distinct",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0242\nAmount Due: INR 2360\n"
+    },
+    {
+      "case_id": "development-08",
+      "split": "development",
+      "scenario": "different_date",
+      "expected": "distinct",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-02\nInvoice ID: INV-0242\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-09",
+      "split": "development",
+      "scenario": "missing_gst",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-10",
+      "split": "development",
+      "scenario": "missing_id",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-11",
+      "split": "development",
+      "scenario": "changed_amount",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: INR 1200\n"
+    },
+    {
+      "case_id": "development-12",
+      "split": "development",
+      "scenario": "changed_date",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-02\nInvoice ID: INV-0241\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-13",
+      "split": "development",
+      "scenario": "changed_currency",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: USD 1180\n"
+    },
+    {
+      "case_id": "development-14",
+      "split": "development",
+      "scenario": "different_ids_same_amount_date",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0242\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "development-15",
+      "split": "development",
+      "scenario": "missing_currency",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: 1180\n"
+    },
+    {
+      "case_id": "development-16",
+      "split": "development",
+      "scenario": "missing_total",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\n"
+    },
+    {
+      "case_id": "development-17",
+      "split": "development",
+      "scenario": "conflicting_totals",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: 2026-06-01\nInvoice ID: INV-0241\nAmount Due: INR 1180\nGrand Total: INR 1250\n"
+    },
+    {
+      "case_id": "development-18",
+      "split": "development",
+      "scenario": "unknown_date",
+      "expected": "needs_review",
+      "left_template": "dev_a",
+      "right_template": "dev_b",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Number: INV-0241\nGST Number: 07ZZZZZ0001Z1Z0\nDate: 2026-06-01\nTotal: INR 1,180.00\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGSTIN: 07ZZZZZ0001Z1Z0\nInvoice Date: June sometime\nInvoice ID: INV-0241\nAmount Due: INR 1,180.00\n"
+    },
+    {
+      "case_id": "holdout-01",
+      "split": "holdout",
+      "scenario": "copy",
+      "expected": "likely_duplicate",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-02",
+      "split": "holdout",
+      "scenario": "formatting",
+      "expected": "likely_duplicate",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 01/09/2026\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: ₹1180.00\nInvoice Reference: INV 0841\n"
+    },
+    {
+      "case_id": "holdout-03",
+      "split": "holdout",
+      "scenario": "case",
+      "expected": "likely_duplicate",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07zzzzz0011z1z0\nInvoice Total: INR 1,180.00\nInvoice Reference: inv-0841\n"
+    },
+    {
+      "case_id": "holdout-04",
+      "split": "holdout",
+      "scenario": "currency_suffix",
+      "expected": "likely_duplicate",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: 1180 INR\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-05",
+      "split": "holdout",
+      "scenario": "other_vendor_reused_id",
+      "expected": "distinct",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 09ZZZZZ0012Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-06",
+      "split": "holdout",
+      "scenario": "other_vendor_other_id",
+      "expected": "distinct",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 09ZZZZZ0012Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0842\n"
+    },
+    {
+      "case_id": "holdout-07",
+      "split": "holdout",
+      "scenario": "different_order",
+      "expected": "distinct",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 2360\nInvoice Reference: INV-0842\n"
+    },
+    {
+      "case_id": "holdout-08",
+      "split": "holdout",
+      "scenario": "different_date",
+      "expected": "distinct",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-02\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0842\n"
+    },
+    {
+      "case_id": "holdout-09",
+      "split": "holdout",
+      "scenario": "missing_gst",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-10",
+      "split": "holdout",
+      "scenario": "missing_id",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1,180.00\n"
+    },
+    {
+      "case_id": "holdout-11",
+      "split": "holdout",
+      "scenario": "changed_amount",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1200\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-12",
+      "split": "holdout",
+      "scenario": "changed_date",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-02\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-13",
+      "split": "holdout",
+      "scenario": "changed_currency",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: USD 1180\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-14",
+      "split": "holdout",
+      "scenario": "different_ids_same_amount_date",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0842\n"
+    },
+    {
+      "case_id": "holdout-15",
+      "split": "holdout",
+      "scenario": "missing_currency",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: 1180\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-16",
+      "split": "holdout",
+      "scenario": "missing_total",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-17",
+      "split": "holdout",
+      "scenario": "conflicting_totals",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-09-01\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1180\nGrand Total: INR 1250\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-18",
+      "split": "holdout",
+      "scenario": "unknown_date",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0841\nIssue Date: 2026-09-01\nSupplier GSTIN: 07ZZZZZ0011Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: June sometime\nVendor GST: 07ZZZZZ0011Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0841\n"
+    },
+    {
+      "case_id": "holdout-19",
+      "split": "holdout",
+      "scenario": "leading_zero_id",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-00241\n"
+    },
+    {
+      "case_id": "holdout-20",
+      "split": "holdout",
+      "scenario": "mixed_valid_invalid_gst",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nGSTIN: INVALID\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0241\n"
+    },
+    {
+      "case_id": "holdout-21",
+      "split": "holdout",
+      "scenario": "conflicting_vendor_ids",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nGSTIN: 09ZZZZZ0002Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0241\n"
+    },
+    {
+      "case_id": "holdout-22",
+      "split": "holdout",
+      "scenario": "ambiguous_id",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0241\nInvoice ID: INV-0242\n"
+    },
+    {
+      "case_id": "holdout-23",
+      "split": "holdout",
+      "scenario": "explicit_currency_agrees",
+      "expected": "likely_duplicate",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: 1180\nCurrency: INR\nInvoice Reference: INV-0241\n"
+    },
+    {
+      "case_id": "holdout-24",
+      "split": "holdout",
+      "scenario": "explicit_currency_conflicts",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: INR 1180\nCurrency: USD\nInvoice Reference: INV-0241\n"
+    },
+    {
+      "case_id": "holdout-25",
+      "split": "holdout",
+      "scenario": "bad_total_format",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: INR 1,18,0\nInvoice Reference: INV-0241\n"
+    },
+    {
+      "case_id": "holdout-26",
+      "split": "holdout",
+      "scenario": "invalid_calendar_date",
+      "expected": "needs_review",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-02-30\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0241\n"
+    },
+    {
+      "case_id": "holdout-27",
+      "split": "holdout",
+      "scenario": "same_vendor_new_order",
+      "expected": "distinct",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-07\nVendor GST: 07ZZZZZ0001Z1Z0\nInvoice Total: INR 2000\nInvoice Reference: INV-9999\n"
+    },
+    {
+      "case_id": "holdout-28",
+      "split": "holdout",
+      "scenario": "different_vendor_same_value",
+      "expected": "distinct",
+      "left_template": "test_c",
+      "right_template": "test_d",
+      "left_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nGrand Total: INR 1,180.00\nBill No.: INV-0241\nIssue Date: 2026-06-01\nSupplier GSTIN: 07ZZZZZ0001Z1Z0\n",
+      "right_text": "SYNTHETIC INVOICE — NOT FOR PAYMENT\nInvoice Date: 2026-06-01\nVendor GST: 11ZZZZZ0013Z1Z0\nInvoice Total: INR 1,180.00\nInvoice Reference: INV-0098\n"
+    }
+  ]
+}

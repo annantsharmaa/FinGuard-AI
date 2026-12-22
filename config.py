@@ -24,7 +24,6 @@ RISK_WEIGHTS = {
     "incorrect_payment_terms": 15,
     "amount_mismatch": 30,
     "missing_vendor_address": 10,
-    "policy_violation": 20,
 }
 
 # Score at/above this threshold requires human review before clearing

@@ -1,0 +1,22 @@
+name: FinGuard validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r requirements-api.txt "streamlit>=1.69,<2"
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q app.py api.py compliance evaluation agents db parsing reporting risk llm
+      - run: python -m evaluation.generate_dataset && python -m evaluation.benchmark --output evaluation/results_v1.json && git diff --exit-code -- evaluation/

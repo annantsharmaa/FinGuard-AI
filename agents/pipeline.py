@@ -63,6 +63,9 @@ def run_pipeline(file_path, use_llm=True):
     # --- Agent 3: Risk ---
     score, breakdown = scoring.compute_risk_score(findings)
     status = scoring.determine_status(score)
+    # Optional model flags may request review, but cannot add risk points or clear a case.
+    if not policy_finding["passed"]:
+        status = "pending_review"
 
     if use_llm and breakdown:
         try:

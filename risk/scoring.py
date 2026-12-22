@@ -39,7 +39,9 @@ def build_reasons_fallback(breakdown, findings):
     because it's built directly from the findings, not generated.
     """
     if not breakdown:
-        return "No compliance issues detected."
+        if any(f["rule_name"] == "policy_violation" and not f["passed"] for f in findings):
+            return "No weighted rule failures; optional policy flag requires human interpretation."
+        return "No weighted rule failures detected."
     detail_map = {f["rule_name"]: f["detail"] for f in findings}
     lines = [f"- {rule.replace('_', ' ').title()}: {detail_map.get(rule, '')}" for rule in breakdown]
     return "\n".join(lines)
@@ -52,7 +54,9 @@ def build_reasons_llm(breakdown, findings, llm_call_fn):
     the score or invent new issues.
     """
     if not breakdown:
-        return "No compliance issues detected."
+        if any(f["rule_name"] == "policy_violation" and not f["passed"] for f in findings):
+            return "No weighted rule failures; optional policy flag requires human interpretation."
+        return "No weighted rule failures detected."
     detail_map = {f["rule_name"]: f["detail"] for f in findings}
     facts = "\n".join(f"- {rule}: {detail_map.get(rule, '')}" for rule in breakdown)
     prompt = (

@@ -1,0 +1,338 @@
+{
+  "dataset_version": 1,
+  "synthetic": true,
+  "results_by_split": {
+    "development": {
+      "exact_id": {
+        "n_pairs": 18,
+        "accuracy": 0.333333,
+        "duplicate_precision": 0.25,
+        "duplicate_recall": 0.75,
+        "duplicate_f1": 0.375,
+        "duplicate_false_positives": 9,
+        "unsafe_clear_count": 3,
+        "review_rate": 0.0,
+        "confusion_matrix": {
+          "likely_duplicate": {
+            "likely_duplicate": 3,
+            "distinct": 1,
+            "needs_review": 0
+          },
+          "distinct": {
+            "likely_duplicate": 1,
+            "distinct": 3,
+            "needs_review": 0
+          },
+          "needs_review": {
+            "likely_duplicate": 8,
+            "distinct": 2,
+            "needs_review": 0
+          }
+        }
+      },
+      "conservative_rules": {
+        "n_pairs": 18,
+        "accuracy": 1.0,
+        "duplicate_precision": 1.0,
+        "duplicate_recall": 1.0,
+        "duplicate_f1": 1.0,
+        "duplicate_false_positives": 0,
+        "unsafe_clear_count": 0,
+        "review_rate": 0.555556,
+        "confusion_matrix": {
+          "likely_duplicate": {
+            "likely_duplicate": 4,
+            "distinct": 0,
+            "needs_review": 0
+          },
+          "distinct": {
+            "likely_duplicate": 0,
+            "distinct": 4,
+            "needs_review": 0
+          },
+          "needs_review": {
+            "likely_duplicate": 0,
+            "distinct": 0,
+            "needs_review": 10
+          }
+        }
+      }
+    },
+    "holdout": {
+      "exact_id": {
+        "n_pairs": 28,
+        "accuracy": 0.321429,
+        "duplicate_precision": 0.222222,
+        "duplicate_recall": 0.8,
+        "duplicate_f1": 0.347826,
+        "duplicate_false_positives": 14,
+        "unsafe_clear_count": 5,
+        "review_rate": 0.0,
+        "confusion_matrix": {
+          "likely_duplicate": {
+            "likely_duplicate": 4,
+            "distinct": 1,
+            "needs_review": 0
+          },
+          "distinct": {
+            "likely_duplicate": 1,
+            "distinct": 5,
+            "needs_review": 0
+          },
+          "needs_review": {
+            "likely_duplicate": 13,
+            "distinct": 4,
+            "needs_review": 0
+          }
+        }
+      },
+      "conservative_rules": {
+        "n_pairs": 28,
+        "accuracy": 1.0,
+        "duplicate_precision": 1.0,
+        "duplicate_recall": 1.0,
+        "duplicate_f1": 1.0,
+        "duplicate_false_positives": 0,
+        "unsafe_clear_count": 0,
+        "review_rate": 0.607143,
+        "confusion_matrix": {
+          "likely_duplicate": {
+            "likely_duplicate": 5,
+            "distinct": 0,
+            "needs_review": 0
+          },
+          "distinct": {
+            "likely_duplicate": 0,
+            "distinct": 6,
+            "needs_review": 0
+          },
+          "needs_review": {
+            "likely_duplicate": 0,
+            "distinct": 0,
+            "needs_review": 17
+          }
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "case_id": "development-02",
+      "scenario": "formatting",
+      "mode": "exact_id",
+      "expected": "likely_duplicate",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "development-05",
+      "scenario": "other_vendor_reused_id",
+      "mode": "exact_id",
+      "expected": "distinct",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-09",
+      "scenario": "missing_gst",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-10",
+      "scenario": "missing_id",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "development-11",
+      "scenario": "changed_amount",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-12",
+      "scenario": "changed_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-13",
+      "scenario": "changed_currency",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-14",
+      "scenario": "different_ids_same_amount_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "development-15",
+      "scenario": "missing_currency",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-16",
+      "scenario": "missing_total",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-17",
+      "scenario": "conflicting_totals",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "development-18",
+      "scenario": "unknown_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-02",
+      "scenario": "formatting",
+      "mode": "exact_id",
+      "expected": "likely_duplicate",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "holdout-05",
+      "scenario": "other_vendor_reused_id",
+      "mode": "exact_id",
+      "expected": "distinct",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-09",
+      "scenario": "missing_gst",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-10",
+      "scenario": "missing_id",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "holdout-11",
+      "scenario": "changed_amount",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-12",
+      "scenario": "changed_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-13",
+      "scenario": "changed_currency",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-14",
+      "scenario": "different_ids_same_amount_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "holdout-15",
+      "scenario": "missing_currency",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-16",
+      "scenario": "missing_total",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-17",
+      "scenario": "conflicting_totals",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-18",
+      "scenario": "unknown_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-19",
+      "scenario": "leading_zero_id",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "holdout-20",
+      "scenario": "mixed_valid_invalid_gst",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-21",
+      "scenario": "conflicting_vendor_ids",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-22",
+      "scenario": "ambiguous_id",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "distinct"
+    },
+    {
+      "case_id": "holdout-24",
+      "scenario": "explicit_currency_conflicts",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-25",
+      "scenario": "bad_total_format",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    },
+    {
+      "case_id": "holdout-26",
+      "scenario": "invalid_calendar_date",
+      "mode": "exact_id",
+      "expected": "needs_review",
+      "predicted": "likely_duplicate"
+    }
+  ],
+  "llm_executed": false
+}

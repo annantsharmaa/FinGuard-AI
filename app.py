@@ -6,6 +6,8 @@ Run with: streamlit run app.py
 import os
 import sys
 import tempfile
+import json
+from pathlib import Path
 
 import streamlit as st
 
@@ -14,6 +16,8 @@ from db import db
 from agents.pipeline import run_pipeline
 from reporting.generate_report import build_markdown_report
 from ui import theme
+from compliance.duplicates import compare_texts
+from parsing.extract import extract_text
 
 st.set_page_config(page_title="FinGuard AI", page_icon="📑", layout="wide")
 theme.inject_css()
@@ -31,8 +35,8 @@ with st.sidebar:
         """,
         unsafe_allow_html=True,
     )
-    page = st.radio("NAVIGATE", ["Upload & Analyze", "Review Queue", "Audit Log", "All Documents"],
-                     label_visibility="visible")
+    page = st.radio("NAVIGATE", ["Upload & Analyze", "Duplicate Screening", "Evaluation Dashboard", "Review Queue", "Audit Log", "All Documents"],
+                     label_visibility="visible", key="nav_page")
     st.markdown("<hr/>", unsafe_allow_html=True)
     USE_LLM = st.checkbox("Use local LLM (Ollama)", value=True,
                            help="Uncheck to run with deterministic checks only — useful if Ollama isn't running.")
@@ -40,7 +44,7 @@ with st.sidebar:
         """
         <div style="font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#7C86A3;
                     margin-top:1.5rem;line-height:1.5;">
-        Deterministic logic decides every fact.<br/>The LLM only explains it.
+        Rule weights determine the risk score.<br/>Optional LLM flags require human review.
         </div>
         """,
         unsafe_allow_html=True,
@@ -114,9 +118,64 @@ if page == "Upload & Analyze":
                 mime="text/markdown",
             )
 
+# ---------------- Duplicate Screening ----------------
+elif page == "Duplicate Screening":
+    theme.page_header("Duplicate Invoice Screening", "Compare two documents using vendor, invoice ID, date and total")
+    st.caption("Screening only, not a fraud verdict or payment approval. Missing or conflicting information requires review.")
+    left, right = st.columns(2)
+    with left:
+        a = st.file_uploader("Invoice A", type=["pdf", "docx", "txt"], key="duplicate_a")
+    with right:
+        b = st.file_uploader("Invoice B", type=["pdf", "docx", "txt"], key="duplicate_b")
+
+    def read_uploaded(file):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / ("invoice" + Path(file.name).suffix.lower())
+            path.write_bytes(file.getvalue())
+            return extract_text(str(path))
+
+    if st.button("Compare invoices", type="primary", disabled=a is None or b is None):
+        try:
+            invoice_a, invoice_b = read_uploaded(a), read_uploaded(b)
+            if max(len(invoice_a), len(invoice_b)) > 100_000:
+                st.warning("Extracted document exceeds the 100,000-character screening limit.")
+            else:
+                result = compare_texts(invoice_a, invoice_b)
+                label = result["label"].replace("_", " ").title()
+                st.metric("Screening result", label)
+                st.write("Reason:", result["reason"].replace("_", " "))
+                st.caption("This pairwise comparison does not store document contents or contact an LLM.")
+        except Exception:
+            st.error("Could not read one or both files. Check that they contain machine-readable text.")
+
+# ---------------- Evaluation Dashboard ----------------
+elif page == "Evaluation Dashboard":
+    theme.page_header("Evaluation Dashboard", "Reproducible synthetic invoice-pair benchmark")
+    report_path = Path(__file__).parent / "evaluation" / "results_v1.json"
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    split = st.radio("Dataset split", list(report["results_by_split"]), horizontal=True, key="eval_split")
+    rows = []
+    for model, metrics in report["results_by_split"][split].items():
+        rows.append({"Method": model, "Pairs": metrics["n_pairs"],
+                     "Accuracy": metrics["accuracy"], "Precision": metrics["duplicate_precision"],
+                     "Recall": metrics["duplicate_recall"], "F1": metrics["duplicate_f1"],
+                     "False matches": metrics["duplicate_false_positives"],
+                     "Unsafe clears": metrics["unsafe_clear_count"], "Review rate": metrics["review_rate"]})
+    st.dataframe(rows, width="stretch", hide_index=True)
+    import pandas as pd
+    metrics_plot = pd.DataFrame(rows).set_index("Method")[["Precision", "Recall", "F1", "Review rate"]]
+    st.bar_chart(metrics_plot, y_label="Rate (0–1)")
+    st.caption("Synthetic, hand-designed scenarios; not evidence of real-world accuracy. Model experiment not yet executed.")
+    method = st.selectbox("Confusion matrix", list(report["results_by_split"][split]))
+    matrix = report["results_by_split"][split][method]["confusion_matrix"]
+    st.dataframe([{"Expected": expected, **values} for expected, values in matrix.items()],
+                 hide_index=True, width="stretch")
+    st.download_button("Download benchmark report (JSON)", report_path.read_bytes(),
+                       file_name="finguard-evaluation-v1.json", mime="application/json")
+
 # ---------------- Review Queue ----------------
 elif page == "Review Queue":
-    theme.page_header("Pending Human Review", "Documents scoring ≥ 60 require sign-off")
+    theme.page_header("Pending Human Review", "Documents scoring ≥ 60 or flagged by optional policy review require sign-off")
     pending = db.list_pending_review()
 
     if not pending:

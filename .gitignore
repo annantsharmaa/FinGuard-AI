@@ -4,3 +4,5 @@ __pycache__/
 finguard.db
 reports/
 .DS_Store
+
+.venv/
