@@ -45,7 +45,8 @@ def check_gst_number(text):
 
 def check_payment_terms(text):
     text_lower = text.lower()
-    found_terms = [term for term in config.ALLOWED_PAYMENT_TERMS if term in text_lower]
+    found_terms = [term for term in config.ALLOWED_PAYMENT_TERMS
+                   if re.search(r"\b" + re.escape(term) + r"\b", text_lower)]
     has_any_payment_term_mention = bool(re.search(r"net\s*\d+", text_lower))
 
     if found_terms:
